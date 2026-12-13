@@ -21,6 +21,14 @@ jobs:
           upstream_sync_branch: main
           upstream_sync_repo: ArabPixel/WebKitty
           
+      - name: Overwrite Domain for PS4 Host
+        run: |
+          echo "ps4jb.pages.dev" > CNAME
+          git config --global user.name "GitHub Actions"
+          git config --global user.email "actions@github.com"
+          git add CNAME
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Keep custom domain ps4jb.pages.dev" && git push)
+
       - name: Sync check
         if: failure()
         run: echo "Sync failed. Check for merge conflicts!"
